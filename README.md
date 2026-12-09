@@ -6,6 +6,8 @@ atmospheric pressure, using a **Decision Tree** classifier (scikit-learn), with 
 
 *Artificial Intelligence and Neural Network Lab Project*
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rubelmahamud/weather-condition-prediction-system/blob/main/Weather_Condition_Prediction.ipynb)
+
 **Live app:** _add the Streamlit Cloud link here after deploying_
 
 ## Dataset
@@ -32,6 +34,7 @@ Best parameters: `criterion=entropy, max_depth=4, min_samples_leaf=10, class_wei
 
 ## Project structure
 ```
+Weather_Condition_Prediction.ipynb   Google Colab notebook (full workflow, step by step)
 app.py                     Streamlit user interface
 weather_decision_tree.py   Training script (preprocessing, EDA, training, tuning, evaluation)
 make_workflow_diagram.py   Draws the workflow figure
@@ -40,6 +43,9 @@ models/                    Trained model (weather_dt_model.joblib)
 results/                   Metrics and reports
 figures/                   Graphs used in the report
 ```
+
+## Run in Google Colab
+Click the **Open in Colab** badge above, then *Runtime → Run all*. The dataset is loaded directly from this repository.
 
 ## Run locally
 ```bash
