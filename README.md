@@ -33,6 +33,13 @@ Best parameters: `criterion=entropy, max_depth=4, min_samples_leaf=10, class_wei
 - **📈 Model performance** – metrics vs baseline, confusion matrix, feature importance,
   baseline vs tuned comparison, depth (overfitting) analysis and ROC curve.
 
+## Screenshots
+| Rain prediction | No Rain prediction |
+|---|---|
+| ![Rain](docs/screenshots/app_rain.png) | ![No Rain](docs/screenshots/app_norain.png) |
+| **How it works** | **Model performance** |
+| ![How it works](docs/screenshots/app_how.png) | ![Performance](docs/screenshots/app_performance.png) |
+
 ## Project structure
 ```
 Weather_Condition_Prediction.ipynb   Google Colab notebook (full workflow, step by step)
