@@ -8,7 +8,7 @@ atmospheric pressure, using a **Decision Tree** classifier (scikit-learn), with 
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rubelmahamud/weather-condition-prediction-system/blob/main/Weather_Condition_Prediction.ipynb)
 
-**Live app:** _add the Streamlit Cloud link here after deploying_
+**🚀 Live app:** https://weather-condition-prediction-system-cgkvwc8ambw3emtnpguc2q.streamlit.app/
 
 ## Dataset
 [Weather Data Bangladesh (Kaggle)](https://www.kaggle.com/datasets/apurboshahidshawon/weatherdatabangladesh)
@@ -26,11 +26,12 @@ atmospheric pressure, using a **Decision Tree** classifier (scikit-learn), with 
 Best parameters: `criterion=entropy, max_depth=4, min_samples_leaf=10, class_weight=balanced`.
 
 ## The app
-- **Predict** – enter the weather values (or pick an example day) and get Rain / No Rain,
-  the rain probability, and the decision-tree rules that led to the answer.
-- **Dataset** – data sample, rainy days by month, dry vs rainy averages, feature histograms.
-- **Model performance** – metrics, confusion matrix, feature importance, depth analysis,
-  ROC curve and the tree diagram.
+- **🔮 Predict** – move the sliders (or load a real rainy / dry day) and the prediction,
+  rain probability gauge and the decision-tree path update live.
+- **🧠 How it works** – project workflow, how a decision tree decides, why these features.
+- **📊 Dataset insights** – rainy days by month, class balance, rainy vs dry feature histograms.
+- **📈 Model performance** – metrics vs baseline, confusion matrix, feature importance,
+  baseline vs tuned comparison, depth (overfitting) analysis and ROC curve.
 
 ## Project structure
 ```
