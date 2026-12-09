@@ -1,0 +1,53 @@
+
+[1] Loading dataset
+  shape: (3271, 21)
+       Date  Temp9am  Temp3pm  ...  Pressure3pm  Cloud9am  Cloud3pm
+0  01-02-13     20.7     20.9  ...       1017.4         8         8
+1  02-02-13     22.4     24.8  ...       1016.4         7         7
+2  03-02-13     23.5     23.0  ...       1015.6         7         8
+3  04-02-13     21.4     20.9  ...       1011.8         8         8
+4  05-02-13     22.5     25.5  ...       1004.8         8         8
+
+[5 rows x 21 columns]
+
+[2] Preprocessing
+  missing values before: 0 after: 0
+  duplicate rows removed: 0
+  class counts: {'No Rain (0)': 2422, 'Rain (1)': 849}
+
+[3] EDA graphs
+  saved figure -> figures/fig01_class_distribution.png
+  saved figure -> figures/fig02_correlation_heatmap.png
+  saved figure -> figures/fig03_feature_distributions.png
+  saved figure -> figures/fig04_boxplots.png
+  saved figure -> figures/fig05_monthly_rain.png
+  saved figure -> figures/fig06_humidity_vs_pressure.png
+
+[4] Train / test split
+  train: 2616  test: 655
+
+[5] Baseline Decision Tree
+  baseline: {'train_accuracy': 1.0, 'accuracy': 0.742, 'precision': 0.5027, 'recall': 0.5471, 'f1': 0.5239, 'roc_auc': 0.6787, 'depth': 21, 'leaves': 384}
+
+[6] Hyper-parameter tuning (GridSearchCV)
+  best params: {'class_weight': 'balanced', 'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 10, 'min_samples_split': 2}  CV F1: 0.6053
+  tuned: {'train_accuracy': 0.7997, 'accuracy': 0.7618, 'precision': 0.538, 'recall': 0.5824, 'f1': 0.5593, 'roc_auc': 0.7887, 'depth': 4, 'leaves': 15}
+              precision    recall  f1-score   support
+
+     No Rain     0.8493    0.8247    0.8368       485
+        Rain     0.5380    0.5824    0.5593       170
+
+    accuracy                         0.7618       655
+   macro avg     0.6937    0.7035    0.6981       655
+weighted avg     0.7685    0.7618    0.7648       655
+
+
+[7] Result graphs
+  saved figure -> figures/fig07_confusion_matrix.png
+  saved figure -> figures/fig08_feature_importance.png
+  saved figure -> figures/fig09_roc_curve.png
+  saved figure -> figures/fig10_depth_vs_accuracy.png
+  saved figure -> figures/fig11_decision_tree.png
+  saved figure -> figures/fig12_model_comparison.png
+
+Done. Model saved to models/weather_dt_model.joblib

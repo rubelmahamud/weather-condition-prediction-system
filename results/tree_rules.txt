@@ -1,0 +1,43 @@
+|--- Humidity3pm <= 71.50
+|   |--- Humidity3pm <= 54.50
+|   |   |--- Humidity9am <= 80.50
+|   |   |   |--- MinTemp <= 22.90
+|   |   |   |   |--- class: 0
+|   |   |   |--- MinTemp >  22.90
+|   |   |   |   |--- class: 1
+|   |   |--- Humidity9am >  80.50
+|   |   |   |--- Humidity3pm <= 45.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- Humidity3pm >  45.50
+|   |   |   |   |--- class: 1
+|   |--- Humidity3pm >  54.50
+|   |   |--- WindSpeed9am <= 18.00
+|   |   |   |--- WindGustSpeed <= 49.00
+|   |   |   |   |--- class: 0
+|   |   |   |--- WindGustSpeed >  49.00
+|   |   |   |   |--- class: 1
+|   |   |--- WindSpeed9am >  18.00
+|   |   |   |--- Humidity3pm <= 61.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- Humidity3pm >  61.50
+|   |   |   |   |--- class: 1
+|--- Humidity3pm >  71.50
+|   |--- Humidity3pm <= 79.50
+|   |   |--- WindSpeed9am <= 19.50
+|   |   |   |--- Temp3pm <= 22.55
+|   |   |   |   |--- class: 1
+|   |   |   |--- Temp3pm >  22.55
+|   |   |   |   |--- class: 1
+|   |   |--- WindSpeed9am >  19.50
+|   |   |   |--- Humidity3pm <= 75.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- Humidity3pm >  75.50
+|   |   |   |   |--- class: 1
+|   |--- Humidity3pm >  79.50
+|   |   |--- WindSpeed9am <= 18.00
+|   |   |   |--- Temp3pm <= 18.90
+|   |   |   |   |--- class: 1
+|   |   |   |--- Temp3pm >  18.90
+|   |   |   |   |--- class: 1
+|   |   |--- WindSpeed9am >  18.00
+|   |   |   |--- class: 1
