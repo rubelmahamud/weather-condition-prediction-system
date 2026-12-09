@@ -272,13 +272,14 @@ with tab_pred:
 
     with right:
         kind, emoji, label = ("rain", "🌧️", "Rain expected") if pred else ("dry", "☀️", "No Rain")
+        pct_txt = f"{prob:.0%}" if prob in (0.0, 1.0) else f"{prob:.1%}"
         st.html(f"""
         <div class="result {kind}">
           <div class="emoji">{emoji}</div>
           <div class="label">{label}</div>
           <div class="conf">{conf} · updates live as you move the sliders</div>
           <div class="gauge" style="--p:{prob * 100:.1f}">
-            <div class="in"><div><div class="pct">{prob:.0%}</div><small>chance of rain</small></div></div>
+            <div class="in"><div><div class="pct">{pct_txt}</div><small>chance of rain</small></div></div>
           </div>
         </div>
         """)
