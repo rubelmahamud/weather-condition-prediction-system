@@ -7,6 +7,9 @@ Run locally:
 
 import json
 import os
+import urllib.parse
+import urllib.request
+from datetime import date, timedelta
 
 import altair as alt
 import joblib
@@ -188,12 +191,78 @@ def example_days():
 PRESETS = example_days()
 
 
+LIVE = "📅 Live · next 7 days"
+CITIES = {
+    "Dhaka": (23.81, 90.41), "Chattogram": (22.36, 91.78), "Sylhet": (24.89, 91.87),
+    "Rajshahi": (24.37, 88.60), "Khulna": (22.85, 89.54), "Barishal": (22.70, 90.37),
+    "Rangpur": (25.74, 89.28), "Mymensingh": (24.75, 90.41),
+}
+
+
+def clamp(values):
+    """Round each value and keep it inside the slider range."""
+    return {f: float(min(max(round(values[f], 1), LIMITS[f][0]), LIMITS[f][1])) for f in FEATURES}
+
+
+@st.cache_data(ttl=1800, show_spinner="Fetching live weather…")
+def live_forecast(city):
+    """Next 7 days of weather from Open-Meteo (free, no API key), in the dataset's units."""
+    lat, lon = CITIES[city]
+    q = urllib.parse.urlencode({
+        "latitude": lat, "longitude": lon, "timezone": "Asia/Dhaka", "forecast_days": 7,
+        "hourly": "temperature_2m,relative_humidity_2m,wind_speed_10m,pressure_msl",
+        "daily": "temperature_2m_min,temperature_2m_max,wind_gusts_10m_max",
+    })
+    with urllib.request.urlopen(f"https://api.open-meteo.com/v1/forecast?{q}", timeout=15) as r:
+        data = json.load(r)
+    h, d = data["hourly"], data["daily"]
+    days = []
+    for i, day in enumerate(d["time"]):
+        at9, at3 = i * 24 + 9, i * 24 + 15
+        days.append((day, {
+            "MinTemp": d["temperature_2m_min"][i], "MaxTemp": d["temperature_2m_max"][i],
+            "Temp9am": h["temperature_2m"][at9], "Temp3pm": h["temperature_2m"][at3],
+            "Humidity9am": h["relative_humidity_2m"][at9],
+            "Humidity3pm": h["relative_humidity_2m"][at3],
+            "WindGustSpeed": d["wind_gusts_10m_max"][i],
+            "WindSpeed9am": h["wind_speed_10m"][at9], "WindSpeed3pm": h["wind_speed_10m"][at3],
+            "Pressure9am": h["pressure_msl"][at9], "Pressure3pm": h["pressure_msl"][at3],
+        }))
+    return days
+
+
+def live_days(city):
+    """Label → slider values for each forecast day, e.g. '🌧️ Sun 13 Dec · 93%'."""
+    days = live_forecast(city)
+    values = [clamp(v) for _, v in days]
+    probs = model.predict_proba(pd.DataFrame(values)[FEATURES])[:, 1]
+    today = date.fromisoformat(days[0][0])
+    out = {}
+    for (day, _), v, p in zip(days, values, probs):
+        dt = date.fromisoformat(day)
+        name = ("Today" if dt == today else "Tomorrow" if dt == today + timedelta(days=1)
+                else dt.strftime("%a %d"))
+        out[f"{'🌧️' if p >= .5 else '☀️'} {name} · {p:.0%}"] = v
+    return out
+
+
+def apply_live():
+    try:
+        days = live_days(st.session_state.get("live_city", "Dhaka"))
+    except Exception:
+        return
+    label = st.session_state.get("live_day")
+    if label not in days:
+        label = st.session_state["live_day"] = next(iter(days))
+    st.session_state.update(days[label])
+
+
 def apply_preset():
     choice = st.session_state.get("preset")
-    if choice:
-        for f, v in PRESETS[choice].items():
-            lo, hi = LIMITS[f]
-            st.session_state[f] = float(min(max(round(v, 1), lo), hi))
+    if choice == LIVE:
+        apply_live()
+    elif choice:
+        st.session_state.update(clamp(PRESETS[choice]))
 
 
 if "MinTemp" not in st.session_state:
@@ -248,7 +317,24 @@ tab_pred, tab_how, tab_data, tab_perf = st.tabs(
 # ----------------------------------------------------------------------------
 with tab_pred:
     st.segmented_control("Load an example day, then adjust the sliders",
-                         list(PRESETS), key="preset", on_change=apply_preset)
+                         list(PRESETS) + [LIVE], key="preset", on_change=apply_preset)
+
+    if st.session_state.get("preset") == LIVE:
+        with st.container(border=True):
+            c_city, _ = st.columns([1, 3])
+            city = c_city.selectbox("City", list(CITIES), key="live_city", on_change=apply_live)
+            c_day = st.container()
+            try:
+                days = live_days(city)
+            except Exception:
+                c_day.warning("Could not load live weather right now. Please try again later.")
+            else:
+                if st.session_state.get("live_day") not in days:
+                    apply_live()
+                c_day.segmented_control("Pick a day: its live weather is loaded into the sliders",
+                                        list(days), key="live_day", on_change=apply_live)
+            st.caption("Live weather from Open-Meteo (9 am and 3 pm values, Bangladesh time). "
+                       "A learning-project prediction, not an official weather forecast.")
 
     left, right = st.columns([1.75, 1], gap="large")
 
